@@ -1,0 +1,19 @@
+version: '3.1'
+
+volumes:
+  pg_arduino_data:
+
+services:
+  testAssignment_db:
+    image: uselagoon/postgres-14
+    restart: always
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=1237
+      - POSTGRES_DB=arduino_data
+      - POSTGRES_INITDB_ARGS=--locale=ru_RU.UTF-8
+    volumes:
+      - pg_arduino_data:/var/lib/postgresql/data
+      - ./init_DB.sql:/docker-entrypoint-initdb.d/init_DB.sql
+    ports:
+      - "127.0.0.1:5433:5432"

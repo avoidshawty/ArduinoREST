@@ -1,0 +1,22 @@
+spring:
+  application:
+    name: ArduinoRest
+  datasource:
+    url: jdbc:postgresql://localhost:5433/postgres
+    username: postgres
+    password: 1237
+
+mqtt:
+  broker: tcp://srv2.clusterfly.ru:9991
+  clientId: user_9bbf759b_qweqwe
+  username: user_9bbf759b
+  password: NFXyXx13kAMO9
+  topic:
+    sensors: user_9bbf759b/lamp/power
+
+logging:
+  level:
+    root: info
+
+server:
+  port: 8080
